@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_recode_depress_caffeine",
+  "source_file": "ADA Final Project Coding_SAS.sas",
+  "source_blob_sha": "02452105ab6e5838fb9cd18e642b2d69ac048dcb",
+  "source_commit": "04a047eddc087ee37f53621d4b8c0c1f21d04c9a",
+  "notes": "Recode (lines 62-169: depress_cat/race_cat/age_cat/income_cat/edu_cat, PROC FORMAT, PROC REG linearity check) run as written on a 40-row mock extract standing in for the merged NHANES ada.alldata; libname path redirected to ."
+}

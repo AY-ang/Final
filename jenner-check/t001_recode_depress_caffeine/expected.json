@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T08:15:00Z",
+  "_captured_run_id": "r_53a1ce60aa4c4b7686dee200cbbb04be",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ADA.ALLDATA has 40 observations and 17 variables.",
+    "NOTE: The data set WORK.RAW has 28 observations and 12 variables.",
+    "NOTE: The data set ADA.MYDATA has 28 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
