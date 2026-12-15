@@ -1,0 +1,65 @@
+                                                   The Jenner System              08:13 Tuesday, December 15, 2026     1
+
+                                                                           depress_    race_    age_    income_    edu_
+Obs    race    gender    age    income    education     caff    depress       cat       cat      cat      cat       cat
+
+  1      3        1       45     3.29         1        161.0       11          3         1        2        4         1
+  2      1        1       25     2.80         1        176.0       11          3         2        1        4         1
+  3      6        1       38     2.15         5        176.0       11          3         4        2        3         4
+  4      6        1       56     0.39         2        301.0       15          4         4        3        1         1
+  5      2        1       25     2.91         5        214.0       12          3         2        1        4         4
+  6      2        1       51     0.39         3        222.0       13          3         2        3        1         2
+  7      1        2       57     0.99         3         38.0       19          4         2        3        2         2
+  8      2        2       30     0.64         5         39.0       10          3         2        2        2         4
+  9      2        2       29     3.21         3        247.0       11          3         2        1        4         2
+ 10      2        1       41     3.73         4        218.0       13          3         2        2        4         3
+ 11      3        1       64     4.24         5        136.0       14          3         1        3        4         4
+ 12      2        2       34     1.08         4        278.0       10          3         2        2        2         3
+ 13      7        2       43     0.49         1        178.0       12          3         5        2        1         1
+ 14      6        1       57     1.70         5        140.5       17          4         4        3        3         4
+ 15      2        1       48     3.90         5        199.5        9          2         2        2        4         4
+ 16      7        2       26     4.43         1        112.0       11          3         5        1        4         1
+ 17      3        1       64     1.46         5        258.5       14          3         1        3        3         4
+ 18      4        1       26     2.05         4        212.0       11          3         3        1        3         3
+ 19      1        1       26     0.51         3        209.0       12          3         2        1        2         2
+ 20      6        2       64     1.70         3        190.5        7          2         4        3        3         2
+ 21      2        1       36     4.33         4         89.0       12          3         2        2        4         3
+ 22      2        2       23     0.99         3        238.5       11          3         2        1        2         2
+ 23      3        1       20     0.19         5        189.5       16          4         1        1        1         4
+ 24      6        2       64     1.15         2        138.0        6          2         4        3        2         1
+ 25      2        1       25     3.36         4        301.0        8          2         2        1        4         3
+ 26      4        1       36     1.88         3        222.5        5          2         3        2        3         2
+ 27      1        2       39     3.19         1        284.5       12          3         2        2        4         1
+ 28      7        2       26     1.95         4        155.0       11          3         5        1        3         3
+
+
+                                                   The Jenner System              08:13 Tuesday, December 15, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: depress_cat                                             
+
+                                         Number of Observations Read        28
+                                         Number of Observations Used        28
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.28717   0.28717      0.86    0.3621
+                           Error                  26   8.67711   0.33374                    
+                           Corrected Total        27   8.96429                              
+
+                               Root MSE             0.57770    R-Square            0.0320
+                               Dependent Mean       2.96429    Adj R-Sq           -0.0052
+                               Coeff Var           19.48861
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    3.24815   0.32491     10.00    <.0001
+                              caff              1   -0.00149   0.00161     -0.93    0.3621
+

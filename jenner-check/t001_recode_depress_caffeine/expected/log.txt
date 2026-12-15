@@ -1,0 +1,187 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-in for ada.alldata (merged NHANES DEMO_J / DR1TOT_J / DR2TOT_J / DPQ_J extract) */
+5          libname ADA '.';
+NOTE: Libref ADA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_53a1ce60aa4c4b7686dee200cbbb04be
+6          data ada.alldata;
+7            input seqn ridreth3 riagendr ridageyr indfmpir dmdeduc2 dr1tcaff dr2tcaff dpq010 dpq020 dpq030 dpq040 dpq050 dpq060 dpq070 dpq080 dpq090;
+8            datalines;
+49         ;
+50         run;
+
+NOTE: The data set ADA.ALLDATA has 40 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         /* recoding */
+53         data alldata;
+54         set ada.alldata;
+55
+56         rename ridreth3=race riagendr=gender ridageyr=age indfmpir=income dmdeduc2=education;
+57
+58         if dr1tcaff=. then delete;
+59         if dr2tcaff=. then delete;
+60         caff = (dr1tcaff + dr2tcaff)/2;
+61
+62         if dpq010>3 then delete;
+63         if dpq020>3 then delete;
+64         if dpq030>3 then delete;
+65         if dpq040>3 then delete;
+66         if dpq050>3 then delete;
+67         if dpq060>3 then delete;
+68         if dpq070>3 then delete;
+69         if dpq080>3 then delete;
+70         if dpq090>3 then delete;
+71
+72         depress = dpq010+dpq020+dpq030+dpq040+dpq050+dpq060+dpq070+dpq080+dpq090;
+73
+74         run;
+
+NOTE: There were 40 observations read from the data set ADA.ALLDATA.
+NOTE: The data set WORK.ALLDATA has 36 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76         data ada.rawdata;
+77         set alldata;
+78         keep caff depress race gender age income education;
+79         run;
+
+NOTE: There were 36 observations read from the data set WORK.ALLDATA.
+NOTE: The data set ADA.RAWDATA has 36 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81
+82         data raw;
+83         set ada.rawdata;
+84
+85         if depress=. then delete;
+86         else if 0<=depress<=4 then depress_cat=1;
+87         else if depress<=9 then depress_cat=2;
+88         else if depress<=14 then depress_cat=3;
+89         else if depress<=19 then depress_cat=4;
+90         else depress_cat=5;
+91
+92         if race=. then delete;
+93         else if race=3 then race_cat=1;
+94         else if 1<=race<=2 then race_cat=2;
+95         else if race=4 then race_cat=3;
+96         else if race=6 then race_cat=4;
+97         else if race=7 then race_cat=5;
+98
+99         if age=. then delete;
+100        else if 20<=age<30 then age_cat=1;
+101        else if age<50 then age_cat=2;
+102        else if age<=65 then age_cat=3;
+103        else delete;
+104
+105        if income=. then delete;
+106        else if 0<income<0.5 then income_cat=1;
+107        else if income<=1.3 then income_cat=2;
+108        else if income<=2.5 then income_cat=3;
+109        else if income>2.5 then income_cat=4;
+110
+111        if 0<education<3 then edu_cat=1;
+112        else if education=3 then edu_cat=2;
+113        else if education=4 then edu_cat=3;
+114        else if education=5 then edu_cat=4;
+115        else delete;
+116
+117        proc format;
+
+NOTE: There were 36 observations read from the data set ADA.RAWDATA.
+NOTE: The data set WORK.RAW has 28 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118        	value depress_cat 1="no depression"
+119        					  2="mild depression"
+120        					  3="moderate depression"
+121        					  4="moderately severe depression"
+122        					  5="severe depression";
+123
+124        	value race_cat  1="Non-Hispanic White"
+125        					2="Hispanic"
+126        					3="Non-Hispanic Black"
+127        					4="Non-Hispanic Asian"
+128        					5="Other race";
+129        	value gender	1="Male"
+130        					2="Female";
+131        	value age_cat	1="aged 20-29"
+132        					2="aged 30-49"
+133        					3="aged 50-65";
+134        	value income_cat 1="< 50% of FPL"
+135        					2="50%-130% of FPL"
+136        					3="130%-250% of FPL"
+137        					4=" > 250% of FPL";
+138        	value edu_cat	1="less than high school"
+139        					2="high school"
+140        					3="some college"
+141        					4="college";
+142
+143        proc print;
+NOTE: Format DEPRESS_CAT has been output.
+NOTE: Format RACE_CAT has been output.
+NOTE: Format GENDER has been output.
+NOTE: Format AGE_CAT has been output.
+NOTE: Format INCOME_CAT has been output.
+NOTE: Format EDU_CAT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144        run;
+
+NOTE: There were 28 observations read from the data set WORK.RAW.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145
+146        data ada.mydata;
+147        set raw;
+148        run;
+
+NOTE: There were 28 observations read from the data set WORK.RAW.
+NOTE: The data set ADA.MYDATA has 28 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+149
+150
+151        /*linearity*/
+152        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+153        proc reg data=ada.mydata;
+154        model depress_cat=caff/ partial;
+155        run;
+156        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        ods graphics off;
+NOTE: ODS Graphics is OFF.
+158
+159        run;
